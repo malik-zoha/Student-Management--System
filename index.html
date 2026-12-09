@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northstar - Student Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2>✦ NORTHSTAR</h2>
+        <p class="small">ACADEMIC PORTAL</p>
+
+        <nav>
+            <a href="#overview">▦ Overview</a>
+            <a href="#add-student">＋ Add Student</a>
+            <a href="#students">♙ Students</a>
+        </nav>
+
+        <div class="side-bottom">
+            <h3>Manage Smarter.</h3>
+            <p>All student records in one place.</p>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header>
+            <span>Workspace / Overview</span>
+            <span class="online">● System Ready</span>
+        </header>
+
+        <section class="welcome" id="overview">
+            <div>
+                <p class="tag">STUDENT MANAGEMENT SYSTEM</p>
+                <h1>Good work starts<br>
+                <span>with a clear overview.</span></h1>
+                <p class="description">
+                    Manage student records, track marks and review academic results.
+                </p>
+            </div>
+
+            <a href="#add-student" class="add-link">
+                ＋ Add Student
+            </a>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat dark">
+                <p>TOTAL STUDENTS</p>
+                <h2 id="totalStudents">0</h2>
+                <small>Registered students</small>
+            </div>
+
+            <div class="stat">
+                <p>CLASS AVERAGE</p>
+                <h2 id="classAverage">0</h2>
+                <small>Average marks</small>
+            </div>
+
+            <div class="stat">
+                <p>PASSED STUDENTS</p>
+                <h2 id="passedStudents">0</h2>
+                <small class="green">● PASS</small>
+            </div>
+
+            <div class="stat">
+                <p>FAILED STUDENTS</p>
+                <h2 id="failedStudents">0</h2>
+                <small class="orange">● NEEDS SUPPORT</small>
+            </div>
+
+        </section>
+
+        <section class="content">
+
+            <div class="card" id="add-student">
+
+                <p class="tag">STUDENT DIRECTORY</p>
+                <h2>Add a Student</h2>
+                <p class="sub">Enter student information below.</p>
+
+                <form id="studentForm">
+
+                    <label>Student ID</label>
+                    <input type="text" id="studentId"
+                    placeholder="e.g. ST-101" required>
+
+                    <label>Full Name</label>
+                    <input type="text" id="studentName"
+                    placeholder="Enter full name" required>
+
+                    <label>Email Address</label>
+                    <input type="email" id="studentEmail"
+                    placeholder="name@example.com" required>
+
+                    <label>Marks</label>
+                    <input type="number" id="studentMarks"
+                    placeholder="Enter marks" min="0" required>
+
+                    <button type="submit">Add Student →</button>
+                    <button type="reset" class="clear">Clear Fields</button>
+
+                    <p id="formMessage"></p>
+
+                </form>
+            </div>
+
+            <div class="card performance">
+
+                <p class="tag">CLASS SNAPSHOT</p>
+                <h2>Performance Overview</h2>
+                <p class="sub">Current class results.</p>
+
+                <div class="circle" id="performanceRing">
+                    <div>
+                        <h2 id="passRate">0%</h2>
+                        <small>PASS RATE</small>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <p>🟢 Passed: <b id="legendPassed">0</b></p>
+                    <p>🟠 Failed: <b id="legendFailed">0</b></p>
+                </div>
+
+                <p class="insight" id="insightText">
+                    Add students to see performance.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="card table-card" id="students">
+
+            <div class="table-heading">
+
+                <div>
+                    <p class="tag">YOUR RECORDS</p>
+                    <h2>Student Directory</h2>
+                    <p class="sub">Search and manage student records.</p>
+                </div>
+
+                <input type="search" id="searchInput"
+                placeholder="Search by ID...">
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STUDENT</th>
+                            <th>ID</th>
+                            <th>EMAIL</th>
+                            <th>MARKS</th>
+                            <th>RESULT</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTableBody">
+                        <tr>
+                            <td colspan="6" class="empty">
+                                No student records yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <p class="table-footer" id="tableSummary">
+                Showing 0 students
+            </p>
+
+        </section>
+
+        <footer>
+            © 2026 NORTHSTAR ACADEMIC PORTAL
+            <span>Designed for clarity ✦</span>
+        </footer>
+
+    </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>
