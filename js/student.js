@@ -7,3 +7,4 @@ export class Student {
         this.marks = Number(marks);
     }
 }
+

@@ -17,6 +17,7 @@ const emptyState = document.getElementById("emptyState");
 
 function showMessage(text, type = "error") {
     message.textContent = text;
+
     message.className = type === "success"
         ? "form-message success"
         : "form-message";
@@ -26,6 +27,7 @@ function createCell(content, className = "") {
     const cell = document.createElement("td");
     cell.textContent = content;
     cell.className = className;
+
     return cell;
 }
 
@@ -37,10 +39,12 @@ function renderStudents(students = manager.getStudents()) {
 
         const studentCell = document.createElement("td");
         const info = document.createElement("div");
+
         info.className = "student-info";
 
         const avatar = document.createElement("span");
         avatar.className = "student-avatar";
+
         avatar.textContent = student.name
             .split(/\s+/)
             .slice(0, 2)
@@ -70,6 +74,7 @@ function renderStudents(students = manager.getStudents()) {
 
         const resultCell = document.createElement("td");
         const badge = document.createElement("span");
+
         const result = getStudentResult(student.marks);
 
         badge.className = result === "PASS"
@@ -77,6 +82,7 @@ function renderStudents(students = manager.getStudents()) {
             : "result-badge result-fail";
 
         badge.textContent = result;
+
         resultCell.append(badge);
         row.append(resultCell);
 
@@ -169,6 +175,7 @@ form.addEventListener("submit", event => {
         showMessage("Student added successfully!", "success");
 
         searchInput.value = "";
+
         renderStudents();
 
         idInput.focus();
@@ -190,7 +197,9 @@ searchInput.addEventListener("input", () => {
 
 document.getElementById("clearSearch").addEventListener("click", () => {
     searchInput.value = "";
+
     renderStudents();
+
     searchInput.focus();
 });
 

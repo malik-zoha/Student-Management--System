@@ -29,8 +29,10 @@ export class StudentManager {
     }
 
     searchStudentById(id) {
+        const searchId = id.trim().toLowerCase();
+
         return this.students.filter(student =>
-            student.id.toLowerCase().includes(id.trim().toLowerCase())
+            student.id.toLowerCase().includes(searchId)
         );
     }
 

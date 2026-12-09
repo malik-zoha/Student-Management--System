@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SMIU | Student Management</title>
+    <title>Campus Atelier | Student Management</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
@@ -14,23 +14,15 @@
 
     <aside class="sidebar">
         <a href="#" class="brand">
-            <span class="brand-icon">S.</span>
-            <span>SM<span class="brand-light">IU</span></span>
+            <span class="brand-icon">C.</span>
+            <span>campus<span class="brand-light">atelier</span></span>
         </a>
 
         <p class="menu-label">MAIN MENU</p>
 
-        <a href="#overview" class="nav-item active">
-            <span>▦</span> Overview
-        </a>
-
-        <a href="#registration" class="nav-item">
-            <span>＋</span> Add Student
-        </a>
-
-        <a href="#directory" class="nav-item">
-            <span>▤</span> Student Records
-        </a>
+        <a href="#overview" class="nav-item active">▦ Overview</a>
+        <a href="#registration" class="nav-item">＋ Add Student</a>
+        <a href="#directory" class="nav-item">▤ Student Records</a>
 
         <div class="sidebar-bottom">
             <div class="sidebar-decoration">✳</div>
@@ -61,8 +53,9 @@
                 <span class="hero-tag">ACADEMIC DASHBOARD</span>
                 <h2>Good records.<br><span>Better results.</span></h2>
                 <p>Manage student information, monitor academic progress and keep your records organised.</p>
-                <a href="#registration" class="hero-button">Add New Student <span>↗</span></a>
+                <a href="#registration" class="hero-button">Add New Student ↗</a>
             </div>
+
             <div class="hero-art">
                 <div class="art-circle circle-one"></div>
                 <div class="art-circle circle-two"></div>
@@ -78,6 +71,7 @@
         </section>
 
         <section class="stats-grid">
+
             <div class="stat-card">
                 <div class="stat-heading">
                     <span>Total Students</span>
@@ -92,7 +86,7 @@
                     <span>Class Average</span>
                     <span class="stat-icon icon-lilac">↗</span>
                 </div>
-                <h2 id="classAverage">0.0<small> / 100</small></h2>
+                <h2><span id="classAverage">0.0</span><small> / 100</small></h2>
                 <p>Overall performance</p>
             </div>
 
@@ -113,11 +107,13 @@
                 <h2 id="failedStudents">0</h2>
                 <p>Below 50 marks</p>
             </div>
+
         </section>
 
         <section class="content-grid">
 
             <div class="panel registration-panel" id="registration">
+
                 <div class="panel-title">
                     <div>
                         <span class="section-label">NEW RECORD</span>
@@ -126,7 +122,7 @@
                     <span class="panel-symbol">＋</span>
                 </div>
 
-                <p class="description">Enter the student details to create a new record.</p>
+                <p class="description">Enter student details to create a new record.</p>
 
                 <form id="studentForm">
 
@@ -152,9 +148,7 @@
 
                     <p id="formMessage" class="form-message" aria-live="polite"></p>
 
-                    <button type="submit" class="submit-button">
-                        <span>＋</span> Register Student
-                    </button>
+                    <button type="submit" class="submit-button">＋ Register Student</button>
 
                 </form>
             </div>
@@ -214,6 +208,8 @@
     </main>
 </div>
 
-<script type="module" src="js/main.js"></script>
+<script type="module" src="./js/main.js"></script>
+
 </body>
 </html>
+

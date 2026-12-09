@@ -8,7 +8,6 @@
     --coral: #D98972;
     --text: #30243A;
     --muted: #968C9D;
-    --white: #FFFFFF;
     --border: #ECE5EF;
 }
 
@@ -32,10 +31,6 @@ button, input {
     font: inherit;
 }
 
-.app {
-    min-height: 100vh;
-}
-
 .sidebar {
     width: 245px;
     height: 100vh;
@@ -57,7 +52,6 @@ button, input {
     text-decoration: none;
     color: white;
     font: 800 19px 'Manrope', sans-serif;
-    letter-spacing: -1px;
 }
 
 .brand-icon {
@@ -90,16 +84,9 @@ button, input {
     padding: 13px 14px;
     border-radius: 9px;
     margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 13px;
     font-size: 12px;
     font-weight: 600;
     transition: .25s;
-}
-
-.nav-item span {
-    font-size: 17px;
 }
 
 .nav-item:hover,
@@ -185,7 +172,6 @@ button, input {
     width: 8px;
     border-radius: 50%;
     background: #75AC6D;
-    box-shadow: 0 0 0 4px #E8F1DF;
 }
 
 .profile-icon {
@@ -232,7 +218,6 @@ button, input {
 .hero h2 {
     font: 800 31px 'Manrope', sans-serif;
     line-height: 1.2;
-    letter-spacing: -1px;
 }
 
 .hero h2 span {
@@ -249,8 +234,6 @@ button, input {
 
 .hero-button {
     display: inline-flex;
-    align-items: center;
-    gap: 15px;
     padding: 11px 16px;
     border-radius: 7px;
     background: var(--lime);
@@ -258,12 +241,10 @@ button, input {
     text-decoration: none;
     font-size: 11px;
     font-weight: 700;
-    transition: .2s;
 }
 
 .hero-button:hover {
     background: white;
-    transform: translateY(-2px);
 }
 
 .hero-art {
@@ -301,7 +282,6 @@ button, input {
     padding: 17px;
     border-radius: 12px;
     transform: rotate(6deg);
-    box-shadow: 0 15px 35px #00000035;
 }
 
 .art-card span {
@@ -311,13 +291,11 @@ button, input {
 .art-card strong {
     display: block;
     font: 800 19px 'Manrope', sans-serif;
-    line-height: 1.3;
 }
 
 .art-card small {
     display: block;
     font-size: 7px;
-    letter-spacing: 1px;
     margin-top: 12px;
     font-weight: 700;
 }
@@ -347,7 +325,6 @@ button, input {
 
 .stat-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 25px #30243A0B;
 }
 
 .stat-heading {
@@ -365,7 +342,6 @@ button, input {
     border-radius: 9px;
     display: grid;
     place-items: center;
-    font-size: 16px;
 }
 
 .icon-lime {
@@ -442,7 +418,6 @@ button, input {
     background: #F0F8D9;
     color: #718B32;
     border-radius: 9px;
-    font-size: 20px;
 }
 
 .description {
@@ -468,7 +443,6 @@ button, input {
     float: right;
     font-size: 8px;
     color: #A69AAA;
-    letter-spacing: .7px;
 }
 
 .form-group input {
@@ -481,16 +455,10 @@ button, input {
     outline: none;
     font-size: 11px;
     color: var(--plum);
-    transition: .2s;
 }
 
 .form-group input:focus {
     border-color: #A68AB7;
-    box-shadow: 0 0 0 3px #F2EDF6;
-}
-
-.form-group input::placeholder {
-    color: #B9B0BD;
 }
 
 .form-message {
@@ -514,17 +482,10 @@ button, input {
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
-    transition: .2s;
 }
 
 .submit-button:hover {
     background: #483153;
-    transform: translateY(-2px);
-}
-
-.submit-button span {
-    font-size: 17px;
-    margin-right: 5px;
 }
 
 .record-counter {
@@ -552,15 +513,11 @@ button, input {
     padding: 0 11px;
     border: 1px solid #EAE4ED;
     border-radius: 7px;
-    color: #9D91A6;
-}
-
-.search-box:focus-within {
-    border-color: #A68AB7;
 }
 
 .search-box span {
     font-size: 22px;
+    color: #9D91A6;
 }
 
 .search-box input {
@@ -568,12 +525,6 @@ button, input {
     border: none;
     outline: none;
     font-size: 11px;
-    background: transparent;
-    color: var(--plum);
-}
-
-.search-box input::placeholder {
-    color: #B9B0BD;
 }
 
 .clear-button {
@@ -584,10 +535,6 @@ button, input {
     font-size: 10px;
     color: #84788D;
     cursor: pointer;
-}
-
-.clear-button:hover {
-    background: var(--ivory);
 }
 
 .table-container {
@@ -610,7 +557,6 @@ thead {
 th {
     color: #988C9E;
     font-size: 9px;
-    letter-spacing: .6px;
     padding: 13px 10px;
 }
 
@@ -636,7 +582,6 @@ td {
     display: grid;
     place-items: center;
     font-weight: 700;
-    flex-shrink: 0;
 }
 
 .student-name {
@@ -682,10 +627,6 @@ td {
     color: #B66C57;
     font-size: 10px;
     cursor: pointer;
-}
-
-.delete-button:hover {
-    background: #F4DAD1;
 }
 
 .empty-state {

@@ -6,3 +6,4 @@ export function getStudentResult(marks) {
 export function formatMarks(marks) {
     return Number(marks).toFixed(2).replace(/\.00$/, "");
 }
+
