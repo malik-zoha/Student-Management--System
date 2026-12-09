@@ -1,127 +1,90 @@
-import { calculateAverage, getResult } from "./result.js";
+
+import { Student } from "./student.js";
 
 export class StudentManager {
-
     constructor() {
         this.students = [];
+        this.loadStudents();
     }
 
     addStudent(student) {
+        if (!(student instanceof Student)) {
+            throw new Error("Invalid student record.");
+        }
 
-        if (this.students.some(
+        const exists = this.students.some(
             item => item.id.toLowerCase() === student.id.toLowerCase()
-        )) {
-            return false;
+        );
+
+        if (exists) {
+            throw new Error("This Student ID already exists.");
         }
 
         this.students.push(student);
-        return true;
+        this.saveStudents();
     }
 
-    searchStudent(id) {
+    getStudents() {
+        return [...this.students];
+    }
 
-        return this.students.find(
-            student => student.id.toLowerCase() === id.trim().toLowerCase()
+    searchStudentById(id) {
+        return this.students.filter(student =>
+            student.id.toLowerCase().includes(id.trim().toLowerCase())
         );
     }
 
     deleteStudent(id) {
-
         const oldLength = this.students.length;
 
         this.students = this.students.filter(
-            student => student.id !== id
+            student => student.id.toLowerCase() !== id.toLowerCase()
         );
 
-        return this.students.length !== oldLength;
-    }
-
-    displayStudents(list = this.students) {
-
-        const table = document.getElementById("studentTable");
-
-        table.innerHTML = "";
-
-        if (list.length === 0) {
-            table.innerHTML = `
-                <tr>
-                    <td colspan="7" class="empty">
-                        No matching student records found.
-                    </td>
-                </tr>
-            `;
-            return;
+        if (this.students.length === oldLength) {
+            return false;
         }
 
-        list.forEach(student => {
-
-            const average = calculateAverage([student.marks]);
-            const result = getResult(average);
-
-            const row = document.createElement("tr");
-
-            row.innerHTML = `
-                <td><strong>${this.escapeHTML(student.id)}</strong></td>
-                <td>${this.escapeHTML(student.name)}</td>
-                <td>${this.escapeHTML(student.email)}</td>
-                <td>${student.marks}</td>
-                <td>${average}%</td>
-                <td>
-                    <span class="status ${result === "PASS" ? "pass" : "fail"}">
-                        ${result}
-                    </span>
-                </td>
-                <td>
-                    <button class="delete-btn"
-                    data-id="${this.escapeHTML(student.id)}">
-                        Delete
-                    </button>
-                </td>
-            `;
-
-            table.appendChild(row);
-        });
-
-        table.querySelectorAll(".delete-btn").forEach(button => {
-
-            button.addEventListener("click", () => {
-
-                this.deleteStudent(button.dataset.id);
-
-                this.displayStudents();
-                this.updateStats();
-
-            });
-
-        });
+        this.saveStudents();
+        return true;
     }
 
-    updateStats() {
+    getAverageMarks() {
+        if (this.students.length === 0) {
+            return 0;
+        }
 
-        document.getElementById("totalStudents").textContent =
-            this.students.length;
+        const total = this.students.reduce(
+            (sum, student) => sum + student.marks, 0
+        );
 
-        document.getElementById("passedStudents").textContent =
-            this.students.filter(student =>
-                getResult(calculateAverage([student.marks])) === "PASS"
-            ).length;
-
-        document.getElementById("failedStudents").textContent =
-            this.students.filter(student =>
-                getResult(calculateAverage([student.marks])) === "FAIL"
-            ).length;
+        return total / this.students.length;
     }
 
-    escapeHTML(value) {
-
-        return String(value).replace(/[&<>"']/g, character => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        })[character]);
-
+    saveStudents() {
+        localStorage.setItem(
+            "campusAtelierStudents",
+            JSON.stringify(this.students)
+        );
     }
 
+    loadStudents() {
+        try {
+            const data = JSON.parse(
+                localStorage.getItem("campusAtelierStudents") || "[]"
+            );
+
+            if (!Array.isArray(data)) {
+                this.students = [];
+                return;
+            }
+
+            this.students = data.map(item =>
+                new Student(item.id, item.name, item.email, item.marks)
+            );
+
+        } catch {
+            this.students = [];
+        }
+    }
 }
